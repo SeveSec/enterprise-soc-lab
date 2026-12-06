@@ -174,9 +174,6 @@ Test date: November 28, 2026.
 | T1033 | System Owner/User Discovery |
 | T1069 | Permission Groups Discovery |
 
-Although these techniques are commonly associated with adversarial discovery activity, the observed execution was intentionally generated within the lab for educational purposes.
-
-The presence of a discovery command alone does not establish malicious intent.
 
 ## Process Relationship Analysis
 
@@ -213,10 +210,6 @@ Potential areas of investigation include:
 - Outbound network connections.
 - File creation and persistence activity.
 - User and process execution context.
-
-The process chain could indicate suspicious behavior, but additional evidence would be required to confirm an attack.
-
-This scenario was discussed analytically and was not executed as an actual attack simulation.
 
 ## Incident Response Considerations
 
