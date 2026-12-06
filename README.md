@@ -119,7 +119,7 @@ The lab is designed to replicate enterprise infrastructure and security operatio
 | 2 | [Active Directory Deployment](documentation/02-active-directory-deployment.md) | Completed |
 | 3 | [Enterprise Environment](documentation/03-enterprise-environment.md) | Completed |
 | 4 | [Group Policy and Security Auditing](documentation/04-group-policy-and-security-auditing.md) | In Progress |
-| 5 | Sysmon Deployment | Documentation Pending |
+| 5 | [Sysmon Deployment](documentation/05-sysmon-deployment.md) | Completed |
 | 6 | Splunk Enterprise Deployment | Documentation Pending |
 | 7 | Windows Log Forwarding | Documentation Pending |
 | 8 | Time Synchronization and Troubleshooting | Documentation Pending |
