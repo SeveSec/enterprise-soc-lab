@@ -11,6 +11,50 @@ This project documents my journey building a simulated enterprise environment to
 
 The lab is designed to replicate enterprise infrastructure and security operations through centralized identity management, endpoint telemetry, log aggregation, security monitoring, and simulated adversarial activity.
 
+## Network Architecture
+
+```mermaid
+flowchart TD
+    HOST["VMware Workstation"]
+    NET["VMnet1 - Host-Only Network<br/>192.168.213.0/24"]
+    HOST --- NET
+    NET --- DC["DC01 - 192.168.213.10<br/>Windows Server 2019<br/>Active Directory / DNS"]
+    NET --- WS["WS01 - 192.168.213.20<br/>Windows 11 Pro"]
+    NET --- KALI["Kali Linux<br/>Security Testing"]
+    NET --- SIEM["SIEM01 - 192.168.213.40<br/>Ubuntu Server / Splunk Enterprise"]
+    DC -->|Authentication and Group Policy| WS
+    DC --> DCS["Windows Event Logs / Sysmon"]
+    WS --> WSS["Windows Event Logs / Sysmon"]
+    WSS --> UF["Splunk Universal Forwarder"]
+    UF -->|TCP 9997| SIEM
+    DCS -.->|Planned Forwarding| SIEM
+    KALI -.->|Planned Security Testing| WS
+    SIEM --> IDX1["wineventlog"]
+    SIEM --> IDX2["sysmon"]
+    IDX1 --> SOC["SOC Analysis"]
+    IDX2 -.-> SOC
+    SOC -.-> DET["Detection Engineering"]
+    SOC -.-> TH["Threat Hunting"]
+    SOC -.-> IR["Incident Response"]
+    classDef infra fill:#334155,stroke:#64748b,color:#fff
+    classDef windows fill:#1d4ed8,stroke:#60a5fa,color:#fff
+    classDef linux fill:#9a3412,stroke:#fb923c,color:#fff
+    classDef security fill:#166534,stroke:#4ade80,color:#fff
+    classDef planned fill:#374151,stroke:#9ca3af,color:#fff,stroke-dasharray:5 5
+    class HOST,NET infra
+    class DC,WS windows
+    class KALI linux
+    class SIEM,UF,IDX1,SOC security
+    class IDX2,DET,TH,IR planned
+```
+
+**Domain:** homelab.test  
+**Network Type:** VMware Host-Only (VMnet1)  
+**Subnet:** 192.168.213.0/24  
+**Subnet Mask:** 255.255.255.0
+
+The enterprise environment operates within an isolated virtual network to support controlled security testing and monitoring without exposing the lab infrastructure directly to external networks.
+
 ## Project Objectives
 
 - Build and administer a simulated enterprise Active Directory environment.
@@ -123,14 +167,6 @@ The lab is designed to replicate enterprise infrastructure and security operatio
 | 6 | [Splunk Enterprise Deployment](documentation/06-splunk-enterprise-deployment.md) | Completed |
 | 7 | [Windows Log Forwarding](documentation/07-windows-log-forwarding.md) | In Progress |
 
-## Network Architecture
-
-**Domain:** homelab.test  
-**Network Type:** VMware Host-Only (VMnet1)  
-**Subnet:** 192.168.213.0/24  
-**Subnet Mask:** 255.255.255.0
-
-The enterprise environment operates within an isolated virtual network to support controlled security testing and monitoring without exposing the lab infrastructure directly to external networks.
 
 ## Security Log Collection
 
